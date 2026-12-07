@@ -60,4 +60,14 @@ public class GradeAnalyzerTest {
         assertEquals(0.0,
                 GradeAnalyzer.calculateAverage(scores));
     }
+    @Test
+    void testAverageTenScores() {
+        ArrayList<Integer> scores = new ArrayList<>();
+
+        for (int score = 10; score <= 100; score += 10) {
+            scores.add(score);
+        }
+
+        assertEquals(55.0, GradeAnalyzer.calculateAverage(scores), 0.0001);
+    }
 }
