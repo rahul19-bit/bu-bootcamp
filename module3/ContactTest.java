@@ -3,6 +3,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class ContactTest {
     private Contact contact;
@@ -35,5 +36,12 @@ public class ContactTest {
     @Test
     void testToStringFormat() {
         assertEquals("Ada Lovelace | +1 617 555 0101", contact.toString());
+
+    }
+    @Test
+    void testDifferentContactsHaveDifferentPhones() {
+        Contact alan = new Contact("Alan Turing", "+1 617 555 0202");
+
+        assertNotEquals(contact.getPhone(), alan.getPhone());
     }
 }
